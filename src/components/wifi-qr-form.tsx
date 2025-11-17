@@ -81,8 +81,8 @@ export function WifiQrForm() {
         margin: 1,
         errorCorrectionLevel: "H",
         color: {
-          dark: "#000000FF",
-          light: "#FFFFFFFF",
+          dark: "#FFFFFF",
+          light: "#00000000",
         },
       });
       setQrCodeDataUrl(dataUrl);
@@ -196,7 +196,12 @@ export function WifiQrForm() {
             </div>
           )}
 
-          <Button type="submit" className="w-full" disabled={isGenerating}>
+          <Button
+            type="submit"
+            className="w-full text-lg py-6"
+            disabled={isGenerating}
+            size="lg"
+          >
             {isGenerating ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -214,9 +219,9 @@ export function WifiQrForm() {
 
       {qrCodeDataUrl && (
         <div className="mt-8 flex flex-col items-center gap-6 transition-opacity duration-500 animate-in fade-in">
-          <h3 className="text-lg font-medium text-center">Scan to Connect!</h3>
-          <Card className="p-4 bg-white shadow-md">
-            <CardContent className="p-0">
+          <h3 className="text-xl font-medium text-center">Scan to Connect!</h3>
+          <Card className="p-4 bg-foreground/5 shadow-md">
+            <CardContent className="p-0 bg-white rounded-sm">
               <Image
                 src={qrCodeDataUrl}
                 alt="WiFi QR Code"
