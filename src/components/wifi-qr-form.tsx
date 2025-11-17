@@ -81,8 +81,8 @@ export function WifiQrForm() {
         margin: 1,
         errorCorrectionLevel: "H",
         color: {
-          dark: "#FFFFFF",
-          light: "#00000000",
+          dark: "#0f172a", // A dark color that works well in both light and dark modes
+          light: "#00000000", // Transparent background
         },
       });
       setQrCodeDataUrl(dataUrl);
@@ -220,7 +220,7 @@ export function WifiQrForm() {
       {qrCodeDataUrl && (
         <div className="mt-8 flex flex-col items-center gap-6 transition-opacity duration-500 animate-in fade-in">
           <h3 className="text-xl font-medium text-center">Scan to Connect!</h3>
-          <Card className="p-4 bg-foreground/5 shadow-md">
+          <Card className="p-4 bg-background/80 shadow-md">
             <CardContent className="p-0 bg-white rounded-sm">
               <Image
                 src={qrCodeDataUrl}
